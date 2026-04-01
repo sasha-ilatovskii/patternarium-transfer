@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(patternarium_hack LANGUAGES C)
+set(CMAKE_C_STANDARD 99)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+if(NOT DEFINED LIBPO32_DIR)
+  if(DEFINED ENV{LIBPO32_DIR})
+    set(LIBPO32_DIR "$ENV{LIBPO32_DIR}")
+  else()
+    message(FATAL_ERROR "LIBPO32_DIR not set. Pass -DLIBPO32_DIR=/path/to/libpo32/core or set the LIBPO32_DIR env var.")
+  endif()
+endif()
+add_subdirectory(${LIBPO32_DIR} ${CMAKE_BINARY_DIR}/po32)
+
+add_executable(po32_transfer main.c)
+target_link_libraries(po32_transfer PRIVATE po32)
